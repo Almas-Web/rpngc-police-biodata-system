@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Shield, Eye, EyeOff, Lock, Mail, Loader2, CheckCircle2, KeyRound } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, Loader2, KeyRound, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
 const DEMO_EMAIL = "admin@gmail.com";
@@ -46,76 +46,79 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F3F6FA] flex flex-col lg:flex-row">
       {/* Left Institutional Panel */}
-      <div className="lg:w-1/2 bg-[#0F172A] text-white p-8 lg:p-14 flex flex-col justify-between">
-        <div>
-          <div className="inline-flex items-center gap-3 px-3.5 py-2 rounded-xl bg-[#172554] border border-blue-500/30 mb-8">
-            <div className="w-9 h-9 rounded-lg bg-[#1D4ED8] flex items-center justify-center">
-              <Shield className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <p className="text-xs font-bold tracking-wider uppercase text-blue-200">RPNGC Enterprise Portal</p>
-              <p className="text-[11px] text-slate-300 font-medium">Personnel & Command Registry</p>
-            </div>
+      <div className="lg:w-[52%] bg-gradient-to-br from-[#071126] via-[#0B1936] to-[#112A5A] text-white p-6 sm:p-9 lg:p-12 flex flex-col justify-center relative overflow-hidden">
+        {/* Subtle Ambient Glow */}
+        <div className="pointer-events-none absolute -top-20 -left-20 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl" />
+
+        <div className="relative z-10 max-w-xl w-full mx-auto lg:mx-0">
+          {/* Full Uncropped Flag Image */}
+          <div className="mb-6 rounded-2xl overflow-hidden border border-slate-400/30 bg-[#0A1326] shadow-[0_18px_40px_rgba(0,0,0,0.45)] p-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(0,0,0,0.6)]">
+            <img
+              src="/images/rpngc-flag.jpg"
+              alt="Royal Papua New Guinea Constabulary Flag"
+              className="w-full max-h-64 sm:max-h-72 object-contain rounded-xl mx-auto block"
+            />
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight max-w-lg">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C273B]/90 border border-amber-300/25 text-amber-300 text-[11px] font-bold tracking-wider uppercase mb-3 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            <span>RPNGC Enterprise Portal • Personnel & Command Registry</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
             Royal Papua New Guinea Constabulary
           </h1>
-          <p className="text-lg sm:text-xl font-medium text-blue-300 mt-2">
+
+          <p className="text-lg sm:text-xl font-bold bg-gradient-to-r from-[#38BDF8] via-[#60A5FA] to-[#FBBF24] bg-clip-text text-transparent mt-2">
             Police BioData Management System
           </p>
-          <p className="text-sm text-slate-300 mt-4 max-w-md leading-relaxed">
+
+          <p className="text-xs sm:text-sm text-slate-300 mt-3 leading-relaxed">
             Centralized personnel registry, service records, command postings, rank progression, training compliance, and administrative governance.
           </p>
-        </div>
-
-        <div className="mt-10 space-y-3">
-          <div className="flex items-center gap-2.5 text-xs text-slate-300">
-            <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />
-            <span>Service Numbers, Rank Hierarchy, Departments & Units</span>
-          </div>
-          <div className="flex items-center gap-2.5 text-xs text-slate-300">
-            <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />
-            <span>Transfers, Promotions, Training, Awards & Audit Reporting</span>
-          </div>
-          <div className="pt-4 border-t border-slate-800 text-[11px] text-slate-400">
-            Royal Papua New Guinea Constabulary • Official Personnel BioData Portal
-          </div>
         </div>
       </div>
 
       {/* Right Login Card */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-          <div className="mb-5">
-            <h2 className="text-xl font-bold text-slate-900">Administrative Sign In</h2>
-            <p className="text-xs text-slate-500 mt-1">
-              Sign in to access personnel records and command modules.
-            </p>
+      <div className="flex-1 flex items-center justify-center p-5 sm:p-8 lg:p-10">
+        <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200/90 shadow-[0_14px_34px_rgba(15,23,42,0.08)] p-6 sm:p-8 transition-all duration-300">
+          <div className="flex items-center gap-3.5 mb-5">
+            <img
+              src="/images/rpngc-crest.jpg"
+              alt="RPNGC Crest"
+              className="w-12 h-12 rounded-full object-contain bg-white border border-slate-200 shadow-sm shrink-0 p-0.5 transition-transform duration-300 hover:scale-105"
+            />
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">Administrative Sign In</h2>
+              <p className="text-xs text-slate-500 mt-0.5 leading-snug">
+                Sign in to access personnel records and command modules.
+              </p>
+            </div>
           </div>
 
           {/* Demo Login Credentials Box */}
-          <div className="mb-5 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="font-bold text-[#172554] flex items-center gap-1.5">
+          <div className="mb-5 p-3.5 rounded-xl bg-gradient-to-r from-blue-50/90 via-indigo-50/70 to-sky-50/80 border border-blue-200/80 text-xs shadow-xs">
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="font-bold text-[#0F172A] flex items-center gap-1.5">
                 <KeyRound className="w-3.5 h-3.5 text-[#1D4ED8]" />
                 Demo Login Credentials
               </span>
               <button
                 type="button"
                 onClick={handleAutoFill}
-                className="text-[11px] font-semibold text-[#1D4ED8] hover:underline"
+                className="px-3 py-1 rounded-lg bg-gradient-to-r from-[#172554] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-blue-600 text-white text-[11px] font-semibold shadow-md hover:shadow-lg hover:shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer"
               >
                 Use Demo Login
               </button>
             </div>
             <p className="text-slate-700">
-              Email: <span className="font-mono font-semibold">{DEMO_EMAIL}</span>
+              Email: <span className="font-mono font-semibold text-slate-900">{DEMO_EMAIL}</span>
             </p>
             <p className="text-slate-700 mt-0.5">
-              Password: <span className="font-mono font-semibold">{DEMO_PASS}</span>
+              Password: <span className="font-mono font-semibold text-slate-900">{DEMO_PASS}</span>
             </p>
           </div>
 
@@ -137,7 +140,7 @@ export default function LoginPage() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="admin@gmail.com"
-                  className="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
+                  className="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-[#1D4ED8]"
                 />
               </div>
             </div>
@@ -151,32 +154,32 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full pl-9 pr-10 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
+                  className="w-full pl-9 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-[#1D4ED8]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600 transition-colors duration-200 cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs">
-              <label className="flex items-center gap-2 text-slate-600 cursor-pointer">
+            <div className="flex items-center justify-between text-xs pt-0.5">
+              <label className="flex items-center gap-2 text-slate-600 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                  className="rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8] transition-all duration-150"
                 />
                 Remember session
               </label>
               <button
                 type="button"
                 onClick={handleAutoFill}
-                className="font-semibold text-[#1D4ED8] hover:underline"
+                className="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300/80 text-amber-800 font-semibold shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer"
               >
                 Reset demo login
               </button>
@@ -185,7 +188,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 px-4 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#172554] via-[#1D4ED8] to-blue-600 hover:from-[#1D4ED8] hover:via-blue-600 hover:to-indigo-600 text-white text-sm font-semibold shadow-[0_8px_20px_rgba(29,78,216,0.32)] hover:shadow-[0_14px_28px_rgba(29,78,216,0.45)] transition-all duration-200 hover:-translate-y-1 active:translate-y-0 active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
             >
               {loading ? (
                 <>

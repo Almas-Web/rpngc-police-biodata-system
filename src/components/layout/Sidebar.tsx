@@ -21,7 +21,6 @@ import {
   Bell,
   Settings,
   LogOut,
-  Shield,
   ChevronLeft,
   ChevronRight,
   X,
@@ -60,27 +59,38 @@ export function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }: 
   const router = useRouter();
 
   const handleLogout = () => {
-    toast.success("Logged out of RPNGC BioData Demo");
+    toast.success("Signed out of RPNGC BioData Portal");
     router.push("/login");
   };
 
   const renderNavContent = (isMobile = false) => (
     <div className="flex flex-col h-full bg-[#0F172A] text-slate-200 select-none">
       {/* Brand Logo Header */}
-      <div className="flex items-center justify-between h-16 px-4 border-b border-slate-800 shrink-0">
-        <Link href="/dashboard" className="flex items-center gap-3 overflow-hidden" onClick={() => isMobile && setMobileOpen(false)}>
-          <div className="w-9 h-9 rounded-lg bg-[#1D4ED8] flex items-center justify-center shrink-0 shadow-sm border border-blue-400/30">
-            <Shield className="w-5 h-5 text-white" />
-          </div>
+      <div className="flex items-center justify-between h-16 px-3.5 border-b border-slate-800 shrink-0">
+        <Link
+          href="/dashboard"
+          className="flex items-center gap-2.5 overflow-hidden min-w-0"
+          onClick={() => isMobile && setMobileOpen(false)}
+        >
+          <img
+            src="/images/rpngc-crest.jpg"
+            alt="RPNGC Crest"
+            className="w-9 h-9 rounded-full object-cover border border-blue-400/40 shrink-0 bg-white"
+          />
           {(!collapsed || isMobile) && (
             <div className="leading-tight truncate">
-              <div className="text-sm font-bold text-white tracking-wide">RPNGC BIODATA</div>
-              <div className="text-[10px] font-medium text-amber-400 uppercase tracking-wider">Enterprise Demo</div>
+              <div className="text-sm font-bold text-white tracking-wide truncate">RPNGC BIODATA</div>
+              <div className="text-[10px] font-medium text-blue-300 uppercase tracking-wider truncate">
+                Command Registry
+              </div>
             </div>
           )}
         </Link>
         {isMobile ? (
-          <button onClick={() => setMobileOpen(false)} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <button
+            onClick={() => setMobileOpen(false)}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+          >
             <X className="w-5 h-5" />
           </button>
         ) : (
@@ -145,7 +155,7 @@ export function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }: 
           {(!collapsed || isMobile) && (
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-white truncate">Admin Commissioner</p>
-              <p className="text-[11px] text-slate-400 truncate">Super Admin • Demo Mode</p>
+              <p className="text-[11px] text-slate-400 truncate">Super Admin • HQ Registry</p>
             </div>
           )}
         </div>

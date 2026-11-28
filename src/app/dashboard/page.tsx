@@ -16,6 +16,7 @@ import {
   GraduationCap,
   CheckCircle2,
   Inbox,
+  Sparkles,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -114,65 +115,106 @@ export default function DashboardPage() {
     { name: "Active", value: activeCount, color: "#059669" },
     { name: "On Leave", value: personnel.filter((p) => p.status === "On Leave").length, color: "#D97706" },
     { name: "Suspended", value: personnel.filter((p) => p.status === "Suspended").length, color: "#DC2626" },
-    { name: "Inactive / Retired", value: personnel.filter((p) => p.status === "Inactive" || p.status === "Retired").length, color: "#1D4ED8" },
+    {
+      name: "Inactive / Retired",
+      value: personnel.filter((p) => p.status === "Inactive" || p.status === "Retired").length,
+      color: "#1D4ED8",
+    },
   ].filter((item) => item.value > 0);
 
   return (
     <div className="space-y-5 sm:space-y-6 min-w-0">
-      {/* Header + Quick Actions */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-xl border border-slate-200">
-        <div className="min-w-0">
-          <h1 className="text-lg sm:text-2xl font-bold text-slate-900">Command Overview Dashboard</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Royal Papua New Guinea Constabulary — Personnel & Command Workspace
-          </p>
+      {/* Header Banner + Floating Official Crest + Premium Typography & Floating Action Buttons */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#071126] via-[#0F172A] to-[#172554] text-white p-5 sm:p-7 rounded-2xl border border-blue-400/20 shadow-[0_20px_50px_rgba(15,23,42,0.22)] flex flex-col gap-5 transition-all duration-300">
+        {/* Ambient Glow Accents */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-500/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-amber-400/15 blur-3xl" />
+
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7 min-w-0">
+            {/* Larger Floating Crest */}
+            <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-white p-2 border-2 border-amber-300/80 shadow-[0_18px_38px_rgba(0,0,0,0.45)] ring-4 ring-blue-400/20 shrink-0 flex items-center justify-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-[0_26px_48px_rgba(251,191,36,0.25)]">
+              <img
+                src="/images/rpngc-crest.jpg"
+                alt="Royal Papua New Guinea Constabulary Crest"
+                className="w-full h-full object-contain rounded-full"
+              />
+            </div>
+
+            <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-gradient-to-r from-amber-300/20 via-amber-400/15 to-sky-400/15 text-amber-200 border border-amber-300/35 px-3 py-1 rounded-full shadow-[0_6px_16px_rgba(0,0,0,0.25)] mb-2 transition-all duration-300 hover:-translate-y-0.5">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                <span>RPNGC Command Registry</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-white via-blue-100 to-amber-200 bg-clip-text text-transparent drop-shadow-xs">
+                Command Overview Dashboard
+              </h1>
+
+              <p className="text-xs sm:text-base font-medium mt-1.5 leading-relaxed">
+                <span className="font-semibold text-amber-300">Royal Papua New Guinea Constabulary</span>
+                <span className="text-slate-400 mx-2">—</span>
+                <span className="bg-gradient-to-r from-sky-300 via-blue-200 to-indigo-200 bg-clip-text text-transparent font-semibold">
+                  Personnel & Command Workspace
+                </span>
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+        {/* Floating Quick Actions Row */}
+        <div className="relative z-10 pt-4 border-t border-white/10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
           <Link
             href="/personnel/add"
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-indigo-600 hover:from-blue-500 hover:via-blue-600 hover:to-indigo-500 text-white text-xs font-semibold shadow-[0_10px_22px_rgba(37,99,235,0.4)] hover:shadow-[0_16px_30px_rgba(37,99,235,0.55)] transition-all duration-300 ease-out hover:-translate-y-1 active:translate-y-0 active:scale-[0.98]"
           >
             <UserPlus className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Add Personnel</span>
+            <span>Add Personnel</span>
           </Link>
+
           <Link
             href="/departments"
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-slate-800/95 to-slate-700/90 hover:from-slate-700 hover:to-slate-600 text-white border border-sky-300/25 text-xs font-semibold shadow-[0_10px_22px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_28px_rgba(56,189,248,0.2)] transition-all duration-300 ease-out hover:-translate-y-1 active:translate-y-0 active:scale-[0.98]"
           >
-            <Building2 className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Add Department</span>
+            <Building2 className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+            <span>Add Department</span>
           </Link>
+
           <Link
             href="/transfers"
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-950/90 to-blue-950/90 hover:from-indigo-900 hover:to-blue-900 text-indigo-100 border border-indigo-300/25 text-xs font-semibold shadow-[0_10px_22px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_28px_rgba(129,140,248,0.22)] transition-all duration-300 ease-out hover:-translate-y-1 active:translate-y-0 active:scale-[0.98]"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Create Transfer</span>
+            <ArrowLeftRight className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
+            <span>Create Transfer</span>
           </Link>
+
           <Link
             href="/promotions"
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-950/90 to-teal-950/90 hover:from-emerald-900 hover:to-teal-900 text-emerald-100 border border-emerald-300/25 text-xs font-semibold shadow-[0_10px_22px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_28px_rgba(52,211,153,0.22)] transition-all duration-300 ease-out hover:-translate-y-1 active:translate-y-0 active:scale-[0.98]"
           >
-            <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Record Promotion</span>
+            <TrendingUp className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+            <span>Record Promotion</span>
           </Link>
+
           <Link
             href="/reports"
-            className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#172554] hover:bg-slate-900 text-white text-xs font-semibold transition-colors"
+            className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:via-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold shadow-[0_10px_24px_rgba(245,158,11,0.38)] hover:shadow-[0_16px_32px_rgba(245,158,11,0.52)] transition-all duration-300 ease-out hover:-translate-y-1 active:translate-y-0 active:scale-[0.98]"
           >
             <FileBarChart2 className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Generate Report</span>
+            <span>Generate Report</span>
           </Link>
         </div>
       </div>
 
-      {/* 6 Stat Cards (2-col on mobile for compact, clean look) */}
+      {/* 6 Stat Cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.title} className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 flex flex-col justify-between min-w-0">
+            <div
+              key={card.title}
+              className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between min-w-0"
+            >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">{card.title}</p>
@@ -251,7 +293,15 @@ export default function DashboardPage() {
             <div className="h-56 w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Pie data={rankDistributionData} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={42} outerRadius={70}>
+                  <Pie
+                    data={rankDistributionData}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={42}
+                    outerRadius={70}
+                  >
                     {rankDistributionData.map((_, idx) => (
                       <Cell key={idx} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
                     ))}
@@ -301,7 +351,14 @@ export default function DashboardPage() {
                 <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#64748B" }} />
                 <YAxis tick={{ fontSize: 10, fill: "#64748B" }} width={32} />
                 <Tooltip contentStyle={{ fontSize: 12, borderRadius: 8 }} />
-                <Area type="monotone" dataKey="recruits" name="Recruits" stroke="#1D4ED8" fill="#DBEAFE" strokeWidth={2} />
+                <Area
+                  type="monotone"
+                  dataKey="recruits"
+                  name="Recruits"
+                  stroke="#1D4ED8"
+                  fill="#DBEAFE"
+                  strokeWidth={2}
+                />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -330,7 +387,10 @@ export default function DashboardPage() {
               {personnel.slice(0, 5).map((p) => (
                 <div key={p.id} className="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <Link href={`/personnel/${p.id}`} className="text-xs font-bold text-slate-900 hover:text-[#1D4ED8] truncate block">
+                    <Link
+                      href={`/personnel/${p.id}`}
+                      className="text-xs font-bold text-slate-900 hover:text-[#1D4ED8] truncate block"
+                    >
                       {p.fullName}
                     </Link>
                     <p className="text-[11px] text-slate-500 truncate">
@@ -352,7 +412,9 @@ export default function DashboardPage() {
             </Link>
           </div>
           {pendingTransfers + pendingPromotions === 0 ? (
-            <div className="p-7 text-center text-xs text-slate-500">No pending transfer or promotion approvals.</div>
+            <div className="p-7 text-center text-xs text-slate-500">
+              No pending transfer or promotion approvals.
+            </div>
           ) : (
             <div className="divide-y divide-slate-100">
               {transfers
